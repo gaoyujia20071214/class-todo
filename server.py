@@ -15,7 +15,11 @@ from urllib.parse import unquote, urlparse, parse_qs
 TZ = timezone(timedelta(hours=8))
 ROOT = Path(os.environ.get("DATA_DIR") or (Path(__file__).resolve().parent / "data"))
 USERS = ROOT / "users"
-STATIC = Path(os.environ.get("STATIC_DIR") or (Path(__file__).resolve().parent / "static"))
+_BASE = Path(__file__).resolve().parent
+_STATIC = Path(os.environ.get("STATIC_DIR") or (_BASE / "static"))
+if not _STATIC.is_dir():
+    _STATIC = _BASE          # 文件被拍平到根目录时的回退
+STATIC = _STATIC
 USERS.mkdir(parents=True, exist_ok=True)
 
 ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN") or ""
