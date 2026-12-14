@@ -1,7 +1,6 @@
 FROM python:3.12-slim
 WORKDIR /app
-COPY server.py .
-COPY static ./static
+COPY . .
 RUN mkdir -p /app/data
 ENV PORT=8080
 ENV DATA_DIR=/app/data
