@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: class-todo
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: DATA_DIR
+        value: /app/data
+      - key: ADMIN_TOKEN
+        generateValue: true

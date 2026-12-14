@@ -1,0 +1,20 @@
+{
+  "name": "待办看板 · QQ/微信",
+  "short_name": "待办",
+  "description": "QQ / 微信自动提取的待办清单，本地看板",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0f19",
+  "theme_color": "#0a0f19",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "待处理", "url": "/?f=open" },
+    { "name": "今天到期", "url": "/?f=today" }
+  ]
+}
